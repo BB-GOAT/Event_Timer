@@ -2,7 +2,6 @@ local AddPrefabPostInit = AddPrefabPostInit
 -- local AddGamePostInit = AddGamePostInit
 local ModLanguage = ModLanguage
 local zh = ModLanguage == "zh"
-local RW_Data = RW_Data
 GLOBAL.setfenv(1, GLOBAL)
 
 -- 判断某个模组是否加载
@@ -145,10 +144,7 @@ MOD_util:CreatePage(pagename, {
             description = zh and "重置计时器面板打开按钮位置" or "Reset timer panel open button position",
             onclickfn = function()
                 if table.typecheckedgetfield(ThePlayer, "table","HUD", "EventTimerButton", "openbutton") and EventTimer.UIButton == "always" then
-                    local x, y = -55, 200
-                    ThePlayer.HUD.EventTimerButton.openbutton:SetPosition(x, y, 0)
-                    RW_Data:SetValue("pos", nil) -- 删除记录也能恢复默认位置
-                    RW_Data:Save()
+                    ThePlayer.HUD.EventTimerButton:ResetPosition()
                 end
             end
         },
