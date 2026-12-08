@@ -2,6 +2,7 @@ local AddClassPostConstruct = AddClassPostConstruct
 local GetWorldTime = GetWorldTime
 local SaveTimeData = SaveTimeData
 local RW_Data = RW_Data
+local MOD_util = MOD_util
 local DataFilePostInitFN = DataFilePostInitFN
 local env = env
 GLOBAL.setfenv(1, GLOBAL)
@@ -233,25 +234,19 @@ AddClassPostConstruct("screens/playerhud", AddWarningEvents)
 local TarnsferPanel = require("widgets/WarningEventPanel")
 local UIAnimButton = require("widgets/uianimbutton")
 local Button = require("widgets/button")
+local default_button_position = { x = 1, y = 0.25 }
 local EventUIButton = Class(Button, function(self, owner)
     Button._ctor(self)
     self.owner = owner
 
     self:SetScaleMode(SCALEMODE_PROPORTIONAL)
     self:SetMaxPropUpscale(MAX_HUD_SCALE)
-    self:SetVAnchor(ANCHOR_RIGHT)
-    self:SetHAnchor(ANCHOR_BOTTOM)
+    self:SetVAnchor(ANCHOR_BOTTOM)
+    self:SetHAnchor(ANCHOR_RIGHT)
 
     -- 在屏幕添加一个按钮，用来触发面板的显示与关闭
     self.openbutton = self:AddChild(UIAnimButton("pocketwatch","pocketwatch_marble","cooldown_long"))
 
-    -- 设置位置
-    local data_pos = RW_Data:GetValue("pos")
-    if data_pos and data_pos.x and data_pos.y then
-        self.openbutton:SetPosition(data_pos.x, data_pos.y, 0)
-    else
-        self.openbutton:SetPosition(-55, 200, 0)
-    end
     self.openbutton:SetFocusAnim("cooldown_long", true) -- 设置鼠标对准时播放的动画
     self.openbutton.animstate:Pause() -- 默认暂停动画
     self.openbutton:SetScale(0.3, 0.3) -- 设置缩放比
@@ -273,30 +268,15 @@ local EventUIButton = Class(Button, function(self, owner)
         self.openbutton.animstate:Pause()
     end)
 
-
-    -- 鼠标右键拖拽
-    self.openbutton.OnMouseButton = function(_self, button, down, x, y)
-        if button == MOUSEBUTTON_RIGHT and down then
-            _self:BBGoat_FollowMouse()
-            _self.hovertext_root:Hide()
-            _self.hovertext:Hide()
-        elseif button == MOUSEBUTTON_RIGHT then
-            _self:StopFollowMouse()
-            local pos = _self:GetPosition()
-            local world_pos = _self:GetWorldPosition()
-
-            _self.hovertext_root:Show()
-            _self.hovertext_root:SetPosition(world_pos.x, world_pos.y + 70)
-            _self.hovertext:Show()
-
-            data_pos = { x = pos.x, y = pos.y}
-            RW_Data:SetValue("pos", data_pos)
-            RW_Data:Save()
-        end
-    end
-
     self:Refresh()
 end)
+
+-- 恢复默认百分比位置并清除位置记录
+function EventUIButton:ResetPosition()
+    self.dragbinding:SetPosition(default_button_position.x, default_button_position.y)
+    RW_Data:SetValue("position", nil)
+    RW_Data:Save()
+end
 
 -- 开关面板
 function EventUIButton:ToggleEventTimerUI()
@@ -319,6 +299,14 @@ end
 
 AddClassPostConstruct("screens/playerhud", function(self)
     self.EventTimerButton = self:AddChild(EventUIButton(self))
+    self.EventTimerButton.dragbinding = MOD_util:RegisterRightMouseDrag(self.EventTimerButton.openbutton, {
+        position = RW_Data:GetValue("position") or default_button_position,
+        bounds = {-128, -96, 128, 96},
+        onsave = function(_, position)
+            RW_Data:SetValue("position", { x = position.x, y = position.y })
+            RW_Data:Save()
+        end,
+    })
 end)
 
 -- 为暂停页面添加按钮

@@ -12,7 +12,6 @@ local ModLanguage = ModLanguage
 local zh = ModLanguage == "zh"
 local Import = Import
 local MOD_util = MOD_util
-local RW_Data = RW_Data
 local Upvaluehelper = Upvaluehelper
 GLOBAL.setfenv(1, GLOBAL)
 local GetTimeFromRemoteCommand = EventTimer.GetTimeFromRemoteCommand
@@ -499,10 +498,7 @@ MOD_util:CreatePage(pagename, {
             description = zh and "重置计时器面板打开按钮位置" or "Reset Timer Button Position",
             onclickfn = function()
                 if table.typecheckedgetfield(ThePlayer, "table","HUD", "EventTimerButton", "openbutton") and EventTimer.UIButton == "always" then
-                    local x, y = -55, 200
-                    ThePlayer.HUD.EventTimerButton.openbutton:SetPosition(x, y, 0)
-                    RW_Data:SetValue("pos", nil) -- 删除记录也能恢复默认位置
-                    RW_Data:Save()
+                    ThePlayer.HUD.EventTimerButton:ResetPosition()
                 end
             end
         },
