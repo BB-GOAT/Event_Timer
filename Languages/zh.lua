@@ -79,6 +79,10 @@ STRINGS.eventtimer = {
     malbatrossspawner = { -- 邪天翁
         cooldown = "<prefab=malbatross>会重生于%s后",
     },
+    sharkboimanager = { -- 大霜鲨
+        cooldown = "<prefab=sharkboi>就绪于%s后",
+        tips = "<prefab=sharkboi>已准备就绪",
+    },
     crabkingspawner = { -- 帝王蟹
         cooldown = "<prefab=crabking>会重生于%s后",
     },

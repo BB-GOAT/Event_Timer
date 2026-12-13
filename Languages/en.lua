@@ -79,6 +79,10 @@ STRINGS.eventtimer = {
     malbatrossspawner = {
         cooldown = "<prefab=malbatross> will respawn in %s",
     },
+    sharkboimanager = {
+        cooldown = "<prefab=sharkboi> will be ready in %s",
+        tips = "<prefab=sharkboi> is ready",
+    },
     crabkingspawner = {
         cooldown = "<prefab=crabking> will respawn in %s",
     },

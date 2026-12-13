@@ -17,6 +17,7 @@ GameEvents = {
     beequeenhive = RequireEvent("DST/beequeenhive"), -- 蜂后
     terrarium = RequireEvent("DST/terrarium"), -- 盒中泰拉
     malbatrossspawner = RequireEvent("DST/malbatrossspawner"), -- 邪天翁
+    sharkboimanager = RequireEvent("DST/sharkboimanager"), -- 大霜鲨
     crabkingspawner = RequireEvent("DST/crabkingspawner"), -- 帝王蟹
     -- moon = RequireEvent("DST/moon"), -- 月相 本地有Combined Status模组显示了，远程获取的话 代码量较大 而且需要 Upvaluehelper.GetEventHandle 和 Upvaluehelper.FindUpvalue 还是不搞了。对应文件已删除
     farming_manager = RequireEvent("DST/farming_manager"), -- 果蝇王(本地提示果蝇王已刷新，远程获取果蝇王生成倒计时)

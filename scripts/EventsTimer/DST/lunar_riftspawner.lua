@@ -15,7 +15,7 @@ local localgettimefn = function()
     AddPrefabPostInit("wagstaff_npc_pstboss", function(inst)
         need_save = true
         inst:DoTaskInTime(0.2, function(inst)
-            if inst and inst.components and inst.components.talker and inst.components.talker.Say then
+            if inst and inst.components and inst.components.talker then
                 local _Say = inst.components.talker.Say
                 inst.components.talker.Say = function(self, str_say, ...)
                     for _, str in pairs({STRINGS.WAGSTAFF_NPC_CAPTURESTOP1, STRINGS.WAGSTAFF_NPC_CAPTURESTOP3}) do
