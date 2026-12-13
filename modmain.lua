@@ -55,6 +55,8 @@ Assets = {
     Asset("ANIM", "anim/rocky.zip"), -- 岩石大师动作
     Asset("ANIM", "anim/rocky_boss.zip"), -- 岩石大师外观
     Asset("ANIM", "anim/bat_boss.zip"), -- 猎犬蝙蝠
+    Asset("ANIM", "anim/sharkboi_basic.zip"), -- 大霜鲨待机动作
+    Asset("ANIM", "anim/sharkboi_build.zip"), -- 大霜鲨外观
 }
 
 ----------------------------------------语言检测---------------------------------------

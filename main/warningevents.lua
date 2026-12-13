@@ -22,6 +22,7 @@ GameEvents = {
     beequeenhive = RequireEvent("DST/beequeenhive"),
     terrarium = RequireEvent("DST/terrarium"),
     malbatrossspawner = RequireEvent("DST/malbatrossspawner"),
+    sharkboimanager = RequireEvent("DST/sharkboimanager"),
     crabking_spawner = RequireEvent("DST/crabking_spawner"),
     clock = RequireEvent("DST/clock"), -- moon 月相
     farming_manager = RequireEvent("DST/farming_manager"),
