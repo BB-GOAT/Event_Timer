@@ -397,9 +397,11 @@ end
 
 AddClassPostConstruct("screens/playerhud", function(self)
     self.EventTimerButton = self:AddChild(EventUIButton(self))
-    self.EventTimerButton.dragbinding = MOD_util:RegisterRightMouseDrag(self.EventTimerButton.openbutton, {
+    local button = self.EventTimerButton.openbutton
+
+    self.EventTimerButton.dragbinding = MOD_util:RegisterRightMouseDrag(button, {
         position = RW_Data:GetValue("position") or default_button_position,
-        bounds = {-128, -96, 128, 96},
+        bounds = { -111, -57, 98, 100 }, -- pocketwatch_marble 表身含阴影的可见范围，按 cooldown_long 的局部坐标向外取整
         onsave = function(_, position)
             RW_Data:SetValue("position", { x = position.x, y = position.y })
             RW_Data:Save()
